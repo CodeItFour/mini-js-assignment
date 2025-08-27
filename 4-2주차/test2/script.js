@@ -91,9 +91,9 @@ function testStep2() {
 
 // Step 3: 비교하기
 function compareCopyMethods() {
-    // 👈여기에 구현하세요
-    // const shallow = ?
-    // const deep = ?
+   const shallow = myObjectAssign({}, original);
+   const deep = myDeepCopy(original);
+   return {shallow, deep};
 }
 
 function testStep3() {
