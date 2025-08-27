@@ -1,5 +1,16 @@
 // Step 1: Object.assign 구현하기 - myObjectAssign 를 완성 해주세요
 function myObjectAssign(target, ...sources) {
+    for (let source of sources) {
+        if (source !== null && source !== undefined) {
+            for (let key in source) {
+                if (Object.prototype.hasOwnProperty.call(source, key)) {
+                    target[key] = source[key];
+                }
+            }
+        }
+    }
+    return target;
+}
     // 👈여기에 구현하세요
 
 console.log( )
@@ -16,10 +27,6 @@ console.log( )
     //
     // sum(1, 2, 3, 4);
     // => 출력: [1, 2, 3, 4]   ← numbers 가 배열이 됨
-
-    return target
-}
-
 function testStep1() {
     try {
         const obj1 = { a: 1 };
@@ -42,7 +49,22 @@ function testStep1() {
 function myDeepCopy(obj) {
     // 👈여기에 구현하세요
     // 🚨 힌트: obj 가 falsy 일 체크, typeof 체크, 배열 객체 일때 체크, 재귀
-
+    if (!obj) return obj;
+    if (typeof obj !== 'object') return obj;
+    if (Array.isArray(obj)){
+        const copy = [];
+        for (let i = 0; i < obj.length; i++){
+            copy[i] = myDeepCopy(obj[i]);
+        }
+        return copy;
+    }
+    const copy = {};
+    for (let key in obj){
+        if (Object.prototype.hasOwnProperty.call(obj, key)){
+            copy[key] = myDeepCopy(obj[key]);
+        }
+    }
+    return copy;
 }
 
 function testStep2() {
@@ -69,9 +91,9 @@ function testStep2() {
 
 // Step 3: 비교하기
 function compareCopyMethods() {
-    // 👈여기에 구현하세요
-    // const shallow = ?
-    // const deep = ?
+   const shallow = myObjectAssign({}, original);
+   const deep = myDeepCopy(original);
+   return {shallow, deep};
 }
 
 function testStep3() {
