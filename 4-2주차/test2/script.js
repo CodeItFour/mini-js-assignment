@@ -49,7 +49,22 @@ function testStep1() {
 function myDeepCopy(obj) {
     // 👈여기에 구현하세요
     // 🚨 힌트: obj 가 falsy 일 체크, typeof 체크, 배열 객체 일때 체크, 재귀
-
+    if (!obj) return obj;
+    if (typeof obj !== 'object') return obj;
+    if (Array.isArray(obj)){
+        const copy = [];
+        for (let i = 0; i < obj.length; i++){
+            copy[i] = myDeepCopy(obj[i]);
+        }
+        return copy;
+    }
+    const copy = {};
+    for (let key in obj){
+        if (Object.prototype.hasOwnProperty.call(obj, key)){
+            copy[key] = myDeepCopy(obj[key]);
+        }
+    }
+    return copy;
 }
 
 function testStep2() {
